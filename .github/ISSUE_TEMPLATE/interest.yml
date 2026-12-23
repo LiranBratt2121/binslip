@@ -1,0 +1,18 @@
+name: Ask about a reviewed report
+description: Tell us what you need. This form is public.
+title: "Interest: "
+body:
+  - type: markdown
+    attributes:
+      value: "**Everything here is public.** Please leave out confidential details, app files and unreported vulnerabilities. Nothing is charged and this is not an order."
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need?
+      description: For example, who built the app and what you have to show a customer or regulator.
+    validations:
+      required: true
+  - type: input
+    id: timing
+    attributes:
+      label: When do you need it?

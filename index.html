@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://api.osv.dev; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binslip: find library versions inside a finished Android app</title>
+<meta name="description" content="Work out which library versions are inside an APK or AAB, even without version labels. Check for known vulnerabilities and export an SBOM. The app never leaves your computer.">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="./assets/index-BP_I46Jx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-MMeVaksp.css">
+</head>
+<body>
+<header class="bar"><a class="mark" href="./">Binslip</a><nav><a href="#accuracy">Accuracy</a><a href="#deadlines">Report drafts</a><a href="#limits">What it can't see</a><a href="#help">Get help</a></nav></header>
+<main>
+  <section class="intro">
+    <div>
+      <h1>Your app won't tell you what's inside it. Its text will.</h1>
+      <p class="lede">Many libraries in a finished Android app carry no version number. Binslip works out the version from the messages left in the code, then checks it for known vulnerabilities.</p>
+      <p class="promise">The app is read in this tab and never uploaded. Only open source library names and versions are sent to <a href="https://osv.dev" rel="noreferrer">OSV.dev</a>, and only when you press the check button.</p>
+    </div>
+    <div class="intake">
+      <label class="drop" id="drop"><input type="file" id="file" accept=".apk,.aab,.json"><strong>Drop an APK or AAB</strong><span>or an SBOM you saved here, to check it again</span></label>
+      <button type="button" class="quiet" id="sample">Try it with a made-up example app</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+  <section id="results" hidden></section>
+  <section id="accuracy">
+    <h2>How often is it right?</h2>
+    <p class="measure">We collected the text of 2,318 published releases of 71 libraries and tuned the method on 390 open source apps. Then we tested it on 84 new ones and compared each answer with the version declared in the app's own source code.</p>
+    <dl class="figures">
+      <div><dt>107 of 109</dt><dd>answers included the declared version</dd></div>
+      <div><dt>29 of 29</dt><dd>were right when the library's package name confirmed it was there</dd></div>
+      <div><dt>53 of 54</dt><dd>were right when narrowed to five versions or fewer</dd></div>
+    </dl>
+    <p class="measure">About half of the answers are wider ranges, which are easier to get right and less useful. When the package name can't confirm a library, the result is marked "Possible", because similar libraries share text. Both wrong answers were marked that way. Many reported libraries weren't declared in the source, so we couldn't check those. All test apps came from F-Droid; heavily protected commercial apps may give worse results.</p>
+    <h3>What we found in 474 open source apps</h3>
+    <p class="measure">14 of them (3%) contained a confirmed library version with a known vulnerability that no version label revealed. The source code declared a version in 8 of those cases, and all 8 agreed. This doesn't mean those apps can be attacked.</p>
+  </section>
+  <section id="deadlines">
+    <h2>Draft a Cyber Resilience Act notification</h2>
+    <p class="measure">Since 11 September 2026, manufacturers must report actively exploited vulnerabilities and severe incidents in products sold in the EU, including products already on the market. Enter what you know; the draft marks everything still missing.</p>
+    <form id="draft-form">
+      <label>What happened<select name="subject"><option value="exploited-vulnerability">Actively exploited vulnerability</option><option value="severe-incident">Severe incident</option></select></label>
+      <label>When you became aware (your local time)<input type="datetime-local" name="awareAt" required></label>
+      <label>Manufacturer<input name="manufacturer" autocomplete="organization"></label>
+      <label>Product and versions<input name="product"></label>
+      <label>EU countries where it is available<input name="memberStates"></label>
+      <label>CVE or incident reference<input name="reference"></label>
+      <label class="wide">What is known so far<textarea name="description" rows="3"></textarea></label>
+      <label class="wide">What you have done about it<textarea name="measures" rows="3"></textarea></label>
+      <button type="submit">Create draft</button>
+    </form>
+    <div id="draft-output" hidden><pre tabindex="0"></pre><button type="button" id="draft-download">Download draft</button></div>
+  </section>
+  <section id="limits">
+    <h2>What it can't see</h2>
+    <ul class="measure">
+      <li>A finished file doesn't record everything that went into it. Expect gaps, and combine this with your build system's dependency list if you still have one.</li>
+      <li>Fingerprints cover 71 libraries. Others with no readable version are listed without one, and are not checked for vulnerabilities.</li>
+      <li>Native code is checked for OpenSSL, curl, libpng, zlib, libvpx and Mbed TLS, when they state their version. Matches use version ranges from NVD. Other native libraries are not covered.</li>
+      <li>A match means the version is listed as affected. It doesn't prove your product can be attacked, and no matches doesn't prove it is safe.</li>
+      <li>Using Binslip doesn't make a product compliant, and nothing here is legal advice.</li>
+    </ul>
+  </section>
+  <section id="help"></section>
+</main>
+<footer>Exploited-vulnerability list: CISA KEV <span id="kev-version"></span>. Vulnerability data: OSV.dev and NVD. This product uses the NVD API but is not endorsed or certified by the NVD.</footer>
+</body>
+</html>
