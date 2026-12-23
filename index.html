@@ -8,7 +8,7 @@
 <title>Binslip: find library versions inside a finished Android app</title>
 <meta name="description" content="Work out which library versions are inside an APK or AAB, even without version labels. Check for known vulnerabilities and export an SBOM. The app never leaves your computer.">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="./assets/index-BP_I46Jx.js"></script>
+  <script type="module" crossorigin src="./assets/index-BDYBQFf3.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-MMeVaksp.css">
 </head>
 <body>
@@ -35,9 +35,17 @@
       <div><dt>29 of 29</dt><dd>were right when the library's package name confirmed it was there</dd></div>
       <div><dt>53 of 54</dt><dd>were right when narrowed to five versions or fewer</dd></div>
     </dl>
-    <p class="measure">About half of the answers are wider ranges, which are easier to get right and less useful. When the package name can't confirm a library, the result is marked "Possible", because similar libraries share text. Both wrong answers were marked that way. Many reported libraries weren't declared in the source, so we couldn't check those. All test apps came from F-Droid; heavily protected commercial apps may give worse results.</p>
+    <p class="measure">About half of the answers are wider ranges, which are easier to get right and less useful. When the package name can't confirm a library, the result is marked "Possible", because similar libraries share text. Both wrong answers were marked that way. Many reported libraries weren't declared in the source, so we couldn't check those. All test apps came from F-Droid; heavily protected commercial apps may give worse results. We have since fixed the cause of one of the two wrong answers.</p>
+    <h3>How much does it miss?</h3>
+    <p class="measure">We built 633 small test apps, each holding one release of one of the 71 libraries, and shrank two thirds of them with Android's own tool. This shows what gets lost when unused code is removed and the rest is renamed.</p>
+    <dl class="figures">
+      <div><dt>211 of 211</dt><dd>libraries found in apps that weren't shrunk</dd></div>
+      <div><dt>200 of 211</dt><dd>found when about a fifth of the classes were kept as entry points</dd></div>
+      <div><dt>133 of 211</dt><dd>found when only about 3% were</dd></div>
+    </dl>
+    <p class="measure">542 of the 543 version answers were right, but these releases were already in our data, so that part was easier than real life. When we hid the correct release, Binslip named one right next to it in 459 of 463 answers. That can still mislead: a small security update we don't know yet can look like the unpatched version before it.</p>
     <h3>What we found in 474 open source apps</h3>
-    <p class="measure">14 of them (3%) contained a confirmed library version with a known vulnerability that no version label revealed. The source code declared a version in 8 of those cases, and all 8 agreed. This doesn't mean those apps can be attacked.</p>
+    <p class="measure">13 of them (3%) contained a confirmed library version with a known vulnerability that no version label revealed. The source code declared a version for 7 of the libraries, and all 7 agreed. This doesn't mean those apps can be attacked.</p>
   </section>
   <section id="deadlines">
     <h2>Draft a Cyber Resilience Act notification</h2>
