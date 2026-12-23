@@ -8,7 +8,7 @@
 <title>Binslip: find library versions inside a finished Android app</title>
 <meta name="description" content="Work out which library versions are inside an APK or AAB, even without version labels. Check for known vulnerabilities and export an SBOM. The app never leaves your computer.">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="./assets/index-BDYBQFf3.js"></script>
+  <script type="module" crossorigin src="./assets/index-BJPgY-xU.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-MMeVaksp.css">
 </head>
 <body>
@@ -36,8 +36,16 @@
       <div><dt>53 of 54</dt><dd>were right when narrowed to five versions or fewer</dd></div>
     </dl>
     <p class="measure">About half of the answers are wider ranges, which are easier to get right and less useful. When the package name can't confirm a library, the result is marked "Possible", because similar libraries share text. Both wrong answers were marked that way. Many reported libraries weren't declared in the source, so we couldn't check those. All test apps came from F-Droid; heavily protected commercial apps may give worse results. We have since fixed the cause of one of the two wrong answers.</p>
+    <h3>React Native apps</h3>
+    <p class="measure">Binslip also reads the JavaScript in React Native apps and compares it with 10,889 releases of 141 npm packages. We tuned this on 42 open source apps, then tested it once on 29 others whose lock files list the exact versions.</p>
+    <dl class="figures">
+      <div><dt>186 of 202</dt><dd>answers included the locked version</dd></div>
+      <div><dt>71 of 73</dt><dd>were right for the 15 packages we have tested most</dd></div>
+      <div><dt>16 of 16</dt><dd>findings listed as affected matched the locked version</dd></div>
+    </dl>
+    <p class="measure">Those 16 findings came from 9 of the 29 apps. They don't mean the apps can be attacked. Other packages are marked "Possible". Many npm packages leave too little text to recognise, so expect gaps. Apps built before about 2021 gave worse results.</p>
     <h3>How much does it miss?</h3>
-    <p class="measure">We built 633 small test apps, each holding one release of one of the 71 libraries, and shrank two thirds of them with Android's own tool. This shows what gets lost when unused code is removed and the rest is renamed.</p>
+    <p class="measure">We built 633 small test apps, each holding one release of one of the 71 Android libraries, and shrank two thirds of them with Android's own tool. This shows what gets lost when unused code is removed and the rest is renamed.</p>
     <dl class="figures">
       <div><dt>211 of 211</dt><dd>libraries found in apps that weren't shrunk</dd></div>
       <div><dt>200 of 211</dt><dd>found when about a fifth of the classes were kept as entry points</dd></div>
@@ -67,7 +75,7 @@
     <h2>What it can't see</h2>
     <ul class="measure">
       <li>A finished file doesn't record everything that went into it. Expect gaps, and combine this with your build system's dependency list if you still have one.</li>
-      <li>Fingerprints cover 71 libraries. Others with no readable version are listed without one, and are not checked for vulnerabilities.</li>
+      <li>Fingerprints cover 71 Android libraries and 141 npm packages. Others with no readable version are listed without one, and are not checked for vulnerabilities.</li>
       <li>Native code is checked for OpenSSL, curl, libpng, zlib, libvpx and Mbed TLS, when they state their version. Matches use version ranges from NVD. Other native libraries are not covered.</li>
       <li>A match means the version is listed as affected. It doesn't prove your product can be attacked, and no matches doesn't prove it is safe.</li>
       <li>Using Binslip doesn't make a product compliant, and nothing here is legal advice.</li>
