@@ -36,7 +36,7 @@
       <div><dt>42</dt><dd>declared libraries got no version at all</dd></div>
     </dl>
     <p class="measure">Two of the five wrong answers were probably right: the app's own code states the newer version we gave, because build tools can replace the one that was asked for. We count them as wrong anyway. About a third of the answers are wider ranges, which are easier to get right and less useful. Only 161 of the 304 apps declared a library we could check. All test apps came from F-Droid; heavily protected commercial apps may give worse results.</p>
-    <p class="measure">When the package name can't confirm a library, the result is marked "Possible", because similar libraries share text. 74 libraries didn't appear in any app we tuned on, so they are only reported when their package name is in the app, and always as "Possible".</p>
+    <p class="measure">When the package name can't confirm a library, the result is marked "Possible", because similar libraries share text. For 74 libraries, no app we tuned on declared a version, so they are only reported when their package name is in the app, and always as "Possible".</p>
     <h3>React Native apps</h3>
     <p class="measure">Binslip also reads the JavaScript in React Native apps and compares it with 11,459 releases of 141 npm packages. We tuned this on 42 open source apps, then tested it once on 29 others whose lock files list the exact versions.</p>
     <dl class="figures">
@@ -53,15 +53,15 @@
     </dl>
     <p class="measure">Version answers are often wide: half listed 11 or more possible versions. Another 1,812 packages were named without a version. Few Dart packages have published vulnerabilities, and none of the 75 apps had one we could confirm. Some apps hide their package names, so their results are shorter and marked "Possible". Apps built with Dart 2.13 (2021) or older show only their Dart and Flutter versions.</p>
     <h3>How much does it miss?</h3>
-    <p class="measure">We built 633 small test apps, each holding one release of one of the 71 Android libraries, and shrank two thirds of them with Android's own tool. This shows what gets lost when unused code is removed and the rest is renamed.</p>
+    <p class="measure">We built 633 small test apps, each holding one release of one of our first 71 Android libraries, and shrank two thirds of them with Android's own tool. This shows what gets lost when unused code is removed and the rest is renamed.</p>
     <dl class="figures">
       <div><dt>211 of 211</dt><dd>libraries found in apps that weren't shrunk</dd></div>
       <div><dt>200 of 211</dt><dd>found when about a fifth of the classes were kept as entry points</dd></div>
       <div><dt>133 of 211</dt><dd>found when only about 3% were</dd></div>
     </dl>
     <p class="measure">542 of the 543 version answers were right, but these releases were already in our data, so that part was easier than real life. When we hid the correct release, Binslip named one right next to it in 459 of 463 answers. That can still mislead: a small security update we don't know yet can look like the unpatched version before it.</p>
-    <h3>What we found in 474 open source apps</h3>
-    <p class="measure">13 of them (3%) contained a confirmed library version with a known vulnerability that no version label revealed. The source code declared a version for 7 of the libraries, and all 7 agreed. This doesn't mean those apps can be attacked.</p>
+    <h3>What we found in 304 random open source apps</h3>
+    <p class="measure">53 of them (17%) contained a confirmed library version with a known vulnerability. In 45 of those, no version label file showed any of it: only the text in the code did. The most common were old releases of Kotlin, Gson, jsoup, OkHttp and Okio. Many of these problems are minor or affect only some uses, so this doesn't mean the apps can be attacked. None of the vulnerabilities was on CISA's list of exploited ones.</p>
   </section>
   <section id="deadlines">
     <h2>Draft a Cyber Resilience Act notification</h2>
