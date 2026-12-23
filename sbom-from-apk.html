@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to make an SBOM from an APK, with or without the source code</title>
+<meta name="description" content="Three ways to list the libraries inside an Android app: from the Gradle build, from the version labels in the APK, and from the text left in its code. What each one misses.">
+<link rel="canonical" href="https://liranbratt2121.github.io/binslip/sbom-from-apk.html">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./guide.css">
+</head>
+<body>
+<header><a href="./">Binslip</a></header>
+<main>
+<h1>How to make an SBOM from an APK</h1>
+<p>An SBOM is a list of the libraries inside a program, with their versions. How to get one for an Android app depends on what you have: the build, or only the finished file.</p>
+
+<h2>If you have the Gradle build, use that</h2>
+<p>The build knows exactly which libraries it put in. The free <a href="https://github.com/CycloneDX/cyclonedx-gradle-plugin">CycloneDX Gradle plugin</a> writes them to a file. Limit it to <code>releaseRuntimeClasspath</code>, or the list will include test tools that never reach your users. The name of the setting changed in version 3, so follow the plugin's own instructions.</p>
+<p>This gives a better list than reading the APK, with Binslip or anything else. It can still miss compiled files that someone copied in by hand, such as <code>.so</code> and <code>.aar</code> files, and code inside a closed-source SDK.</p>
+
+<h2>If you only have the APK, start with its labels</h2>
+<p>An APK is a zip file. Many AndroidX, Google and Kotlin libraries leave a small text file with their version in <code>META-INF</code>:</p>
+<pre>unzip -o app.apk 'META-INF/*.version' -d labels
+grep -r . labels/META-INF</pre>
+<p>Most other libraries leave no such file. OkHttp, Gson, Guava, Jackson, Glide and Bouncy Castle are examples. Some builds also strip these files out. An empty or short result says nothing about what the app contains.</p>
+
+<h2>Then read the text in the code</h2>
+<p>Android's build tools rename classes and remove unused code, but they keep the text of error messages. That text changes between releases. A message that first appeared in version 2.9 rules out 2.8, and enough messages together narrow the version down.</p>
+<p><a href="./">Binslip</a> does this in your browser, without uploading the app. It compares the text with published releases of 161 Android libraries, then saves a CycloneDX SBOM. For builds, there is <a href="./#build">a single file you can run with Node.js</a>.</p>
+<p>We compared the two approaches on 97 random open source apps that declare 260 copies of libraries Binslip knows:</p>
+<table>
+<tr><th>Tool</th><th>Right version given</th></tr>
+<tr><td>OWASP blint 4.2.1, which reads labels</td><td>23 of 260, all exact</td></tr>
+<tr><td>Binslip, which also reads text</td><td>223 of 260: 93 exact, the others as a range</td></tr>
+</table>
+<p>Binslip was wrong for 21 of the rest and gave no version for 16. blint also names libraries that Binslip doesn't know, so it is worth running both. <a href="./#accuracy">How we test</a></p>
+
+<h2>What no tool can tell you from an APK</h2>
+<ul>
+<li>Whether the list is complete. Unused code is removed, and a library can shrink until nothing recognisable is left.</li>
+<li>Whether a vulnerability can be used against your app. That depends on how the app calls the library.</li>
+<li>The exact version, when two releases left the same text. An honest result is then a range.</li>
+</ul>
+
+<h2>What the EU's Cyber Resilience Act asks for</h2>
+<p>Manufacturers will need an SBOM in a common, machine-readable format that covers at least the top-level dependencies. That duty applies from 11 December 2027. The duty to report actively exploited vulnerabilities and severe incidents already applies, since 11 September 2026, and it's hard to meet without knowing what is in the app. The law doesn't say that a list made from the finished file is enough. This is not legal advice.</p>
+</main>
+<footer>Something wrong or missing here? <a href="https://github.com/LiranBratt2121/binslip/issues">Tell us on GitHub</a>.</footer>
+</body>
+</html>

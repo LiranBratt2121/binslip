@@ -7,12 +7,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Binslip: find library versions inside a finished Android app</title>
 <meta name="description" content="Work out which library versions are inside an APK or AAB, even without version labels. Check for known vulnerabilities and export an SBOM. The app never leaves your computer.">
+<link rel="canonical" href="https://liranbratt2121.github.io/binslip/">
+<meta property="og:title" content="Binslip: find library versions inside a finished Android app">
+<meta property="og:description" content="Reads an APK or AAB in your browser, works out its library versions from leftover text, checks them for known vulnerabilities and exports an SBOM.">
+<meta property="og:url" content="https://liranbratt2121.github.io/binslip/">
+<meta property="og:type" content="website">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="./assets/index-DfmFT_Mj.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DrTpBFJ_.css">
+  <script type="module" crossorigin src="./assets/index-B6lEGQS2.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C8Gz_7Yq.css">
 </head>
 <body>
-<header class="bar"><a class="mark" href="./">Binslip</a><nav><a href="#accuracy">Accuracy</a><a href="#deadlines">Report drafts</a><a href="#limits">What it can't see</a><a href="#help">Get help</a></nav></header>
+<header class="bar"><a class="mark" href="./">Binslip</a><nav><a href="#accuracy">Accuracy</a><a href="#build">In your build</a><a href="#deadlines">Report drafts</a><a href="#limits">What it can't see</a><a href="#help">Get help</a></nav></header>
 <main>
   <section class="intro">
     <div>
@@ -29,13 +34,15 @@
   <section id="results" hidden></section>
   <section id="accuracy">
     <h2>How often is it right?</h2>
-    <p class="measure">We collected the text of 7,224 published releases of 161 libraries and tuned the method on 474 open source apps. On 23 December 2026 we tested it once on 304 others, picked at random, and compared each answer with the version in the app's own build script.</p>
+    <p class="measure">We collected the text of 7,224 published releases of 161 libraries and tuned the method on open source apps. On 23 December 2026 we froze the scanner and tested it once on 147 other apps, picked at random, comparing each answer with the version in the app's own build script.</p>
     <dl class="figures">
-      <div><dt>249 of 273</dt><dd>answers worked out from text included the declared version</dd></div>
-      <div><dt>161 of 178</dt><dd>were right when narrowed to five versions or fewer</dd></div>
-      <div><dt>46</dt><dd>declared libraries got no version at all</dd></div>
+      <div><dt>72 of 76</dt><dd>confirmed answers included the declared version</dd></div>
+      <div><dt>86 of 102</dt><dd>answers marked "Possible" included it</dd></div>
+      <div><dt>16</dt><dd>declared libraries got no version at all</dd></div>
     </dl>
-    <p class="measure">19 of the 24 wrong answers were for apps using a version we hadn't collected, most of them older ones. Binslip then named the closest version it knew instead of saying it didn't know. <strong>Correction, 23 December:</strong> this page first said 249 of 254, because our count left those 19 out. About a third of the answers are wider ranges, which are easier to get right and less useful. Only 165 of the 304 apps declared a library we could check. All test apps came from F-Droid; heavily protected commercial apps may give worse results.</p>
+    <p class="measure">These answers come from text alone. When narrowed to five versions or fewer, 103 of 117 were right. The other third are wider ranges, which are easier to get right and less useful. Half of the 20 wrong answers were for apps using a version we hadn't collected, usually an old one. Binslip then names the closest version it knows, and marks it "Possible" if that is the oldest one. Only 97 of the 147 apps declared a library we could check. All came from F-Droid; heavily protected commercial apps may give worse results.</p>
+    <p class="measure"><strong>Compared with reading version labels:</strong> the same 97 apps declare 260 copies of libraries that Binslip knows. Counting everything it reads, Binslip's answer included the right version for 223 of them, and named it exactly for 93. OWASP blint 4.2.1, a free tool that also reads APKs, gave the right version for 23. It lists libraries Binslip doesn't know as well, so the two work well together.</p>
+    <p class="measure"><strong>Correction:</strong> an earlier version of the scanner scored 249 of 273 on 304 other apps. This page first said 249 of 254, because our count left out versions we hadn't collected.</p>
     <p class="measure">When the package name can't confirm a library, the result is marked "Possible", because similar libraries share text. For 74 libraries, no app we tuned on declared a version, so they are only reported when their package name is in the app, and always as "Possible".</p>
     <h3>React Native apps</h3>
     <p class="measure">Binslip also reads the JavaScript in React Native apps and compares it with 11,459 releases of 141 npm packages. We tuned this on 42 open source apps, then tested it once on 29 others whose lock files list the exact versions.</p>
@@ -60,8 +67,18 @@
       <div><dt>133 of 211</dt><dd>found when only about 3% were</dd></div>
     </dl>
     <p class="measure">542 of the 543 version answers were right, but these releases were already in our data, so that part was easier than real life. When we hid the correct release, Binslip named one right next to it in 459 of 463 answers. That can still mislead: a small security update we don't know yet can look like the unpatched version before it.</p>
-    <h3>What we found in 304 random open source apps</h3>
-    <p class="measure">53 of them (17%) contained a confirmed library version with a known vulnerability. In 45 of those, no version label file showed any of it: only the text in the code did. The most common were old releases of Kotlin, Gson, jsoup, OkHttp and Okio. Many of these problems are minor or affect only some uses, so this doesn't mean the apps can be attacked. None of the vulnerabilities was on CISA's list of exploited ones.</p>
+    <h3>What we found in 451 random open source apps</h3>
+    <p class="measure">84 of them (19%) contained a confirmed library version with a known vulnerability. In 68 of those, no version label file showed any of it: only the text in the code did. The most common were old releases of OkHttp, Gson, Kotlin, jsoup and OpenSSL. Many of these problems are minor or affect only some uses, so this doesn't mean the apps can be attacked. None of the vulnerabilities was on CISA's list of exploited ones.</p>
+  </section>
+  <section id="build">
+    <h2>Check every release in your build</h2>
+    <p class="measure">The same scanner is available as one file that needs only Node.js 22 or later. The app stays on your build machine. As on this page, only names and versions of public libraries are sent to OSV.dev.</p>
+    <pre tabindex="0">curl -fO https://liranbratt2121.github.io/binslip/binslip-check.mjs
+node binslip-check.mjs app-release.apk \
+  --previous last-release.cdx.json \
+  --sbom this-release.cdx.json --report report.html</pre>
+    <p class="measure">The build stops when a confirmed library version has a known vulnerability that nobody has decided on. To settle one, open the saved SBOM on this page, check it, record your decision and save the SBOM again. Pass that file as <code>--previous</code> next time: decisions stay for libraries that haven't changed, and are open again for those that have. Leave out <code>--previous</code> for the first release.</p>
+    <p class="measure"><a href="./binslip-check.mjs" download>Download binslip-check.mjs</a> (8 MB). It holds its own library data, so download it again now and then to recognise newer releases. Exit codes: 0 nothing unresolved, 1 unresolved findings, 2 part of the app couldn't be read, 3 the check failed.</p>
   </section>
   <section id="deadlines">
     <h2>Draft a Cyber Resilience Act notification</h2>
@@ -91,6 +108,6 @@
   </section>
   <section id="help"></section>
 </main>
-<footer>Exploited-vulnerability list: CISA KEV <span id="kev-version"></span>. Vulnerability data: OSV.dev and NVD. This product uses the NVD API but is not endorsed or certified by the NVD.</footer>
+<footer><a href="./sbom-from-apk.html">How to make an SBOM from an APK</a><br>Exploited-vulnerability list: CISA KEV <span id="kev-version"></span>. Vulnerability data: OSV.dev and NVD. This product uses the NVD API but is not endorsed or certified by the NVD.</footer>
 </body>
 </html>
