@@ -8,8 +8,8 @@
 <title>Binslip: find library versions inside a finished Android app</title>
 <meta name="description" content="Work out which library versions are inside an APK or AAB, even without version labels. Check for known vulnerabilities and export an SBOM. The app never leaves your computer.">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="./assets/index-BJPgY-xU.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-MMeVaksp.css">
+  <script type="module" crossorigin src="./assets/index-CWXBph4M.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-uWqLKrpJ.css">
 </head>
 <body>
 <header class="bar"><a class="mark" href="./">Binslip</a><nav><a href="#accuracy">Accuracy</a><a href="#deadlines">Report drafts</a><a href="#limits">What it can't see</a><a href="#help">Get help</a></nav></header>
@@ -29,7 +29,7 @@
   <section id="results" hidden></section>
   <section id="accuracy">
     <h2>How often is it right?</h2>
-    <p class="measure">We collected the text of 2,318 published releases of 71 libraries and tuned the method on 390 open source apps. Then we tested it on 84 new ones and compared each answer with the version declared in the app's own source code.</p>
+    <p class="measure">We collected the text of 2,319 published releases of 71 libraries and tuned the method on 390 open source apps. Then we tested it on 84 new ones and compared each answer with the version declared in the app's own source code.</p>
     <dl class="figures">
       <div><dt>107 of 109</dt><dd>answers included the declared version</dd></div>
       <div><dt>29 of 29</dt><dd>were right when the library's package name confirmed it was there</dd></div>
@@ -37,7 +37,7 @@
     </dl>
     <p class="measure">About half of the answers are wider ranges, which are easier to get right and less useful. When the package name can't confirm a library, the result is marked "Possible", because similar libraries share text. Both wrong answers were marked that way. Many reported libraries weren't declared in the source, so we couldn't check those. All test apps came from F-Droid; heavily protected commercial apps may give worse results. We have since fixed the cause of one of the two wrong answers.</p>
     <h3>React Native apps</h3>
-    <p class="measure">Binslip also reads the JavaScript in React Native apps and compares it with 10,889 releases of 141 npm packages. We tuned this on 42 open source apps, then tested it once on 29 others whose lock files list the exact versions.</p>
+    <p class="measure">Binslip also reads the JavaScript in React Native apps and compares it with 11,458 releases of 141 npm packages. We tuned this on 42 open source apps, then tested it once on 29 others whose lock files list the exact versions.</p>
     <dl class="figures">
       <div><dt>186 of 202</dt><dd>answers included the locked version</dd></div>
       <div><dt>71 of 73</dt><dd>were right for the 15 packages we have tested most</dd></div>
