@@ -8,8 +8,8 @@
 <title>Binslip: find library versions inside a finished Android app</title>
 <meta name="description" content="Work out which library versions are inside an APK or AAB, even without version labels. Check for known vulnerabilities and export an SBOM. The app never leaves your computer.">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="./assets/index-BWLX4_IJ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-1r8GjAqk.css">
+  <script type="module" crossorigin src="./assets/index-B5yV9gCr.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DrTpBFJ_.css">
 </head>
 <body>
 <header class="bar"><a class="mark" href="./">Binslip</a><nav><a href="#accuracy">Accuracy</a><a href="#deadlines">Report drafts</a><a href="#limits">What it can't see</a><a href="#help">Get help</a></nav></header>
@@ -18,7 +18,7 @@
     <div>
       <h1>Your app won't tell you what's inside it. Its text will.</h1>
       <p class="lede">Many libraries in a finished Android app carry no version number. Binslip works out the version from the messages left in the code, then checks it for known vulnerabilities. It reads native, React Native and Flutter apps.</p>
-      <p class="promise">The app is read in this tab and never uploaded. Only open source library names and versions are sent to <a href="https://osv.dev" rel="noreferrer">OSV.dev</a>, and only when you press the check button.</p>
+      <p class="promise">The app is read in this tab and never uploaded. Only names and versions of public libraries are sent to <a href="https://osv.dev" rel="noreferrer">OSV.dev</a>, and only when you press the check button.</p>
     </div>
     <div class="intake">
       <label class="drop" id="drop"><input type="file" id="file" accept=".apk,.aab,.json"><strong>Drop an APK or AAB</strong><span>or an SBOM you saved here, to check it again</span></label>
@@ -36,6 +36,7 @@
       <div><dt>53 of 54</dt><dd>were right when narrowed to five versions or fewer</dd></div>
     </dl>
     <p class="measure">About half of the answers are wider ranges, which are easier to get right and less useful. When the package name can't confirm a library, the result is marked "Possible", because similar libraries share text. Both wrong answers were marked that way. Many reported libraries weren't declared in the source, so we couldn't check those. All test apps came from F-Droid; heavily protected commercial apps may give worse results. We have since fixed the cause of one of the two wrong answers.</p>
+    <p class="measure">After these tests we added 92 more libraries. Of those, 76 didn't appear in any test app that declares its version, so they are always marked "Possible" and only reported when their package name is in the app.</p>
     <h3>React Native apps</h3>
     <p class="measure">Binslip also reads the JavaScript in React Native apps and compares it with 11,459 releases of 141 npm packages. We tuned this on 42 open source apps, then tested it once on 29 others whose lock files list the exact versions.</p>
     <dl class="figures">
@@ -82,8 +83,8 @@
     <h2>What it can't see</h2>
     <ul class="measure">
       <li>A finished file doesn't record everything that went into it. Expect gaps, and combine this with your build system's dependency list if you still have one.</li>
-      <li>Fingerprints cover 71 Android libraries and 141 npm packages, plus versions for 308 Dart packages. Others with no readable version are listed without one, and are not checked for vulnerabilities.</li>
-      <li>Native code is checked for OpenSSL, curl, libpng, zlib, libvpx and Mbed TLS, when they state their version. Matches use version ranges from NVD. Other native libraries are not covered.</li>
+      <li>Fingerprints cover 163 Android libraries and 141 npm packages, plus versions for 308 Dart packages. Others with no readable version are listed without one, and are not checked for vulnerabilities.</li>
+      <li>Native code is checked for OpenSSL, curl, libpng, zlib, libvpx, Mbed TLS, Dart and Flutter, when they state their version. Matches use version ranges from NVD. Other native libraries are not covered.</li>
       <li>A match means the version is listed as affected. It doesn't prove your product can be attacked, and no matches doesn't prove it is safe.</li>
       <li>Using Binslip doesn't make a product compliant, and nothing here is legal advice.</li>
     </ul>
