@@ -31,11 +31,11 @@
     <h2>How often is it right?</h2>
     <p class="measure">We collected the text of 7,224 published releases of 161 libraries and tuned the method on 474 open source apps. On 23 December 2026 we tested it once on 304 others, picked at random, and compared each answer with the version in the app's own build script.</p>
     <dl class="figures">
-      <div><dt>249 of 254</dt><dd>answers worked out from text included the declared version</dd></div>
-      <div><dt>161 of 165</dt><dd>were right when narrowed to five versions or fewer</dd></div>
-      <div><dt>42</dt><dd>declared libraries got no version at all</dd></div>
+      <div><dt>249 of 273</dt><dd>answers worked out from text included the declared version</dd></div>
+      <div><dt>161 of 178</dt><dd>were right when narrowed to five versions or fewer</dd></div>
+      <div><dt>46</dt><dd>declared libraries got no version at all</dd></div>
     </dl>
-    <p class="measure">Two of the five wrong answers were probably right: the app's own code states the newer version we gave, because build tools can replace the one that was asked for. We count them as wrong anyway. About a third of the answers are wider ranges, which are easier to get right and less useful. Only 161 of the 304 apps declared a library we could check. All test apps came from F-Droid; heavily protected commercial apps may give worse results.</p>
+    <p class="measure">19 of the 24 wrong answers were for apps using a version we hadn't collected, most of them older ones. Binslip then named the closest version it knew instead of saying it didn't know. <strong>Correction, 23 December:</strong> this page first said 249 of 254, because our count left those 19 out. About a third of the answers are wider ranges, which are easier to get right and less useful. Only 165 of the 304 apps declared a library we could check. All test apps came from F-Droid; heavily protected commercial apps may give worse results.</p>
     <p class="measure">When the package name can't confirm a library, the result is marked "Possible", because similar libraries share text. For 74 libraries, no app we tuned on declared a version, so they are only reported when their package name is in the app, and always as "Possible".</p>
     <h3>React Native apps</h3>
     <p class="measure">Binslip also reads the JavaScript in React Native apps and compares it with 11,459 releases of 141 npm packages. We tuned this on 42 open source apps, then tested it once on 29 others whose lock files list the exact versions.</p>
