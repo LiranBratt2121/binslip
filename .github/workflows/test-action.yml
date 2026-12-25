@@ -1,0 +1,28 @@
+name: Test the action
+on:
+  push:
+    paths: [action.yml, binslip-check.mjs, .github/workflows/test-action.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get a public app from F-Droid with a known finding
+        run: |
+          curl -fsSL --retry 3 -o index.json https://f-droid.org/api/v1/packages/com.perflyst.twire
+          code=$(jq .suggestedVersionCode index.json)
+          curl -fsSL --retry 3 -o app.apk "https://f-droid.org/repo/com.perflyst.twire_${code}.apk"
+      - id: check
+        continue-on-error: true
+        uses: ./
+        with:
+          app: app.apk
+          sbom: app.cdx.json
+          report: report.html
+      - name: The check must write both files
+        run: |
+          jq -e '.bomFormat == "CycloneDX" and (.components | length > 20)' app.cdx.json
+          test -s report.html
+          echo "The check ended with: ${{ steps.check.outcome }}"

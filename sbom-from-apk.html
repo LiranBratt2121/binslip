@@ -28,13 +28,13 @@ grep -r . labels/META-INF</pre>
 <h2>Then read the text in the code</h2>
 <p>Android's build tools rename classes and remove unused code, but they keep the text of error messages. That text changes between releases. A message that first appeared in version 2.9 rules out 2.8, and enough messages together narrow the version down.</p>
 <p><a href="./">Binslip</a> does this in your browser, without uploading the app. It compares the text with published releases of 161 Android libraries, then saves a CycloneDX SBOM. For builds, there is <a href="./#build">a single file you can run with Node.js</a>.</p>
-<p>We compared the two approaches on 97 random open source apps that declare 260 copies of libraries Binslip knows:</p>
+<p>We compared the two approaches on 93 random open source apps that declare 252 copies of libraries Binslip knows:</p>
 <table>
 <tr><th>Tool</th><th>Right version given</th></tr>
-<tr><td>OWASP blint 4.2.1, which reads labels</td><td>23 of 260, all exact</td></tr>
-<tr><td>Binslip, which also reads text</td><td>223 of 260: 93 exact, the others as a range</td></tr>
+<tr><td>OWASP blint 4.2.1, which reads labels</td><td>22 of 252, all exact</td></tr>
+<tr><td>Binslip, which also reads text</td><td>224 of 252: 87 exact, the others as a range</td></tr>
 </table>
-<p>Binslip was wrong for 21 of the rest and gave no version for 16. blint also names libraries that Binslip doesn't know, so it is worth running both. <a href="./#accuracy">How we test</a></p>
+<p>Binslip was wrong for 12 of the rest and gave no version for 16. blint also names libraries that Binslip doesn't know, so it is worth running both. <a href="./#accuracy">How we test</a></p>
 
 <h2>What no tool can tell you from an APK</h2>
 <ul>

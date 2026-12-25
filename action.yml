@@ -1,0 +1,36 @@
+name: Binslip release check
+description: Find library versions inside a finished APK or AAB and stop the build on confirmed known vulnerabilities.
+author: LiranBratt2121
+branding:
+  icon: file-text
+  color: green
+inputs:
+  app:
+    description: Path to the APK or AAB
+    required: true
+  previous:
+    description: SBOM saved from an earlier release, to compare with and to reuse its decisions
+    default: ""
+  sbom:
+    description: Where to write a CycloneDX SBOM
+    default: ""
+  report:
+    description: Where to write an HTML report
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - shell: bash
+      env:
+        APP: ${{ inputs.app }}
+        PREVIOUS: ${{ inputs.previous }}
+        SBOM: ${{ inputs.sbom }}
+        REPORT: ${{ inputs.report }}
+      run: >-
+        node "$GITHUB_ACTION_PATH/binslip-check.mjs" "$APP"
+        ${PREVIOUS:+--previous "$PREVIOUS"}
+        ${SBOM:+--sbom "$SBOM"}
+        ${REPORT:+--report "$REPORT"}
